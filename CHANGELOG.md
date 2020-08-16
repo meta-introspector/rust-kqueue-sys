@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+* !1: fixes bug where watching multiple files on FreeBSD would fail
+
 ## 1.0.0
 
 ### Breaking
