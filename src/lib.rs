@@ -2,6 +2,8 @@
 #[allow(unused_imports)]
 use libc::{c_int, c_short, c_uint, c_ushort, c_void, intptr_t, size_t, timespec, uintptr_t};
 
+use core::ptr;
+
 pub mod constants;
 
 pub use self::constants::*;
@@ -47,6 +49,43 @@ pub struct kevent {
     pub data: i64,
     pub udata: *mut c_void,
     pub ext: [i64; 4],
+}
+
+impl kevent {
+    #[cfg(not(target_os = "freebsd"))]
+    pub fn new(
+        ident: uintptr_t,
+        filter: EventFilter,
+        flags: EventFlag,
+        fflags: FilterFlag,
+    ) -> kevent {
+        kevent {
+            ident,
+            filter,
+            flags,
+            fflags,
+            data: 0,
+            udata: ptr::null_mut(),
+        }
+    }
+
+    #[cfg(target_os = "freebsd")]
+    pub fn new(
+        ident: uintptr_t,
+        filter: EventFilter,
+        flags: EventFlag,
+        fflags: FilterFlag,
+    ) -> kevent {
+        kevent {
+            ident,
+            filter,
+            flags,
+            fflags,
+            data: 0,
+            udata: ptr::null_mut(),
+            ext: [0; 4],
+        }
+    }
 }
 
 #[allow(improper_ctypes)]
