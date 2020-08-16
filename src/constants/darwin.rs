@@ -1,22 +1,22 @@
 use bitflags::bitflags;
-use libc::{c_ushort, c_uint};
+use libc::{c_uint, c_ushort};
 
 #[allow(non_camel_case_types)]
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[repr(i16)]
 pub enum EventFilter {
-    EVFILT_READ         = -1,
-    EVFILT_WRITE        = -2,
-    EVFILT_AIO          = -3,   /* attached to aio requests */
-    EVFILT_VNODE        = -4,   /* attached to vnodes */
-    EVFILT_PROC         = -5,   /* attached to struct proc */
-    EVFILT_SIGNAL       = -6,   /* attached to struct proc */
-    EVFILT_TIMER        = -7,   /* timers */
-    EVFILT_MACHPORT     = -8,   /* Mach portsets */
-    EVFILT_FS           = -9,   /* Filesystem events */
-    EVFILT_USER         = -10,  /* User events */
-    EVFILT_VM           = -12,  /* Virtual memory events */
-    EVFILT_SYSCOUNT     =  14,
+    EVFILT_READ = -1,
+    EVFILT_WRITE = -2,
+    EVFILT_AIO = -3,      /* attached to aio requests */
+    EVFILT_VNODE = -4,    /* attached to vnodes */
+    EVFILT_PROC = -5,     /* attached to struct proc */
+    EVFILT_SIGNAL = -6,   /* attached to struct proc */
+    EVFILT_TIMER = -7,    /* timers */
+    EVFILT_MACHPORT = -8, /* Mach portsets */
+    EVFILT_FS = -9,       /* Filesystem events */
+    EVFILT_USER = -10,    /* User events */
+    EVFILT_VM = -12,      /* Virtual memory events */
+    EVFILT_SYSCOUNT = 14,
 }
 
 bitflags! {

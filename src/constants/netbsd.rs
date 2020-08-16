@@ -11,7 +11,7 @@ pub enum EventFilter {
     EVFILT_PROC = 4,
     EVFILT_SIGNAL = 5,
     EVFILT_TIMER = 6,
-    EVFILT_SYSCOUNT = 7
+    EVFILT_SYSCOUNT = 7,
 }
 
 bitflags! {

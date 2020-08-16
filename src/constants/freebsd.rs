@@ -1,5 +1,5 @@
 use bitflags::bitflags;
-use libc::{c_ushort, c_uint};
+use libc::{c_uint, c_ushort};
 
 #[allow(non_camel_case_types)]
 #[derive(Clone, Copy, Debug, PartialEq)]
