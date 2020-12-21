@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+* !2: fixes compiler error on darwin
+
 ## 1.0.1
 
 * !1: fixes bug where watching multiple files on FreeBSD would fail
