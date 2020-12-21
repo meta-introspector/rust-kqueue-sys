@@ -73,7 +73,7 @@ bitflags! {
         const NOTE_USECONDS                     = 0x00000002;   /* data is microseconds    */
         const NOTE_NSECONDS                     = 0x00000004;   /* data is nanoseconds     */
         const NOTE_ABSOLUTE                     = 0x00000008;   /* absolute timeout        */
-                                                            ;   /* ... implicit EV_ONESHOT */
+                                                                /* ... implicit EV_ONESHOT */
         const NOTE_LEEWAY                       = 0x00000010;   /* ext[1] holds leeway for power aware timers */
         const NOTE_CRITICAL                     = 0x00000020;   /* system does minimal timer coalescing */
         const NOTE_BACKGROUND                   = 0x00000040;   /* system does maximum timer coalescing */
