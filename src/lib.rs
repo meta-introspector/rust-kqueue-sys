@@ -2,6 +2,7 @@
 #[allow(unused_imports)]
 use libc::{c_int, c_short, c_uint, c_ushort, c_void, intptr_t, size_t, timespec, uintptr_t};
 
+#[cfg(not(target_os = "netbsd"))]
 use core::ptr;
 
 pub mod constants;
@@ -52,7 +53,7 @@ pub struct kevent {
 }
 
 impl kevent {
-    #[cfg(not(target_os = "freebsd"))]
+    #[cfg(all(not(target_os = "netbsd"), not(target_os = "freebsd")))]
     pub fn new(
         ident: uintptr_t,
         filter: EventFilter,
@@ -66,6 +67,23 @@ impl kevent {
             fflags,
             data: 0,
             udata: ptr::null_mut(),
+        }
+    }
+
+    #[cfg(target_os = "netbsd")]
+    pub fn new(
+        ident: uintptr_t,
+        filter: EventFilter,
+        flags: EventFlag,
+        fflags: FilterFlag,
+    ) -> kevent {
+        kevent {
+            ident,
+            filter,
+            flags,
+            fflags,
+            data: 0,
+            udata: 0,
         }
     }
 
