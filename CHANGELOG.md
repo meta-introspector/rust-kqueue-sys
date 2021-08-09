@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+* #1: fixes compiler error on NetBSD
+
 ## 1.0.2
 
 * !2: fixes compiler error on darwin
